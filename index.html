@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProductMaster - Gestor de Productos</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-boxes"></i>
+                <span>ProductMaster</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="gestion">Gestión</button>
+                <button class="nav-btn" data-tab="busqueda">Búsqueda</button>
+                <button class="nav-btn" data-tab="lista">Inventario</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Panel de Gestión -->
+            <div class="tab-content active" id="gestion">
+                <div class="card">
+                    <h2><i class="fas fa-plus-circle"></i> Gestionar Productos</h2>
+                    
+                    <form id="productForm" class="product-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="codigo"><i class="fas fa-barcode"></i> Código</label>
+                                <input type="text" id="codigo" name="codigo" required 
+                                       placeholder="Ej: PROD-001">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="nombre"><i class="fas fa-tag"></i> Nombre</label>
+                                <input type="text" id="nombre" name="nombre" required 
+                                       placeholder="Nombre del producto">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="precio"><i class="fas fa-dollar-sign"></i> Precio</label>
+                                <input type="number" id="precio" name="precio" step="0.01" required 
+                                       placeholder="0.00">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="fabricante"><i class="fas fa-industry"></i> Fabricante</label>
+                                <input type="text" id="fabricante" name="fabricante" required 
+                                       placeholder="Nombre del fabricante">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="agregarProducto()">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="actualizarProducto()">
+                                <i class="fas fa-edit"></i> Actualizar
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="eliminarProducto()">
+                                <i class="fas fa-trash"></i> Eliminar
+                            </button>
+                            <button type="reset" class="btn btn-outline">
+                                <i class="fas fa-eraser"></i> Limpiar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Panel de Búsqueda -->
+            <div class="tab-content" id="busqueda">
+                <div class="card">
+                    <h2><i class="fas fa-search"></i> Búsqueda Avanzada</h2>
+                    
+                    <div class="search-section">
+                        <div class="search-box">
+                            <input type="text" id="buscarCodigo" 
+                                   placeholder="Ingrese código del producto...">
+                            <button class="btn btn-primary" onclick="buscarProducto()">
+                                <i class="fas fa-search"></i> Buscar
+                            </button>
+                        </div>
+                        
+                        <div class="search-filters">
+                            <input type="text" id="buscarNombre" placeholder="Filtrar por nombre...">
+                            <input type="text" id="buscarFabricante" placeholder="Filtrar por fabricante...">
+                        </div>
+                    </div>
+
+                    <div id="resultadoBusqueda" class="search-results">
+                        <div class="empty-state">
+                            <i class="fas fa-search fa-3x"></i>
+                            <p>Ingrese un código para buscar productos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel de Inventario -->
+            <div class="tab-content" id="lista">
+                <div class="card">
+                    <h2><i class="fas fa-boxes"></i> Inventario de Productos</h2>
+                    
+                    <div class="inventory-header">
+                        <div class="stats">
+                            <span id="totalProductos">Total: 0 productos</span>
+                            <span id="valorInventario">Valor: $0.00</span>
+                        </div>
+                        <button class="btn btn-outline" onclick="exportarDatos()">
+                            <i class="fas fa-download"></i> Exportar
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="tablaProductos" class="products-table">
+                            <thead>
+                                <tr>
+                                    <th>Código</th>
+                                    <th>Nombre</th>
+                                    <th>Precio</th>
+                                    <th>Fabricante</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaBody">
+                                <!-- Los productos se cargan aquí dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notifications -->
+    <div id="notifications" class="notifications"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
